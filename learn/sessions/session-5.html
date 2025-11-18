@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 5: Firebase &amp; Real-time Databases | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 5 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 2: Technical Foundation</span>
+            <h1>Firebase &amp; Real-time Databases</h1>
+            <p class="session-subtitle">How data is stored, retrieved, and synchronized in real-time</p>
+        </header>
+
+        <div class="session-content">
+            <section class="content-section">
+                <h2>📚 Session In Development</h2>
+                <div class="insight-box">
+                    <p><strong>Coming Soon:</strong> This session is currently being developed.</p>
+                    <p>See <code>learn/CURRICULUM.md</code> for the complete curriculum outline and planned content for this session.</p>
+                    <p>You can still mark this session as complete to unlock the next one!</p>
+                </div>
+            </section>
+
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='session-4.html'">
+                    ← Previous Session
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Mark Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+            if (!progress.completedSessions.includes(5)) {
+                progress.completedSessions.push(5);
+            }
+            localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+            alert('🎉 Session 5 complete! Session 6 unlocked.');
+            window.location.href='session-6.html';
+        }
+    </script>
+</body>
+</html>

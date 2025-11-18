@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Insights: Engineering Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">💡</span>
+                <h1>Dev Insights</h1>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">🎮 Live App</a>
+                <a href="#progress" class="nav-link">📊 Progress</a>
+                <a href="#resources" class="nav-link">📚 Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Interactive Learning Platform</span>
+            <h1 class="hero-title">Engineering Thinking:<br/>From Zero to Production</h1>
+            <p class="hero-subtitle">A complete journey through building a real-world scavenger hunt web application. Learn how every line of code, every function, and every design decision comes together to create a working product.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Sessions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Phases</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Files Analyzed</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToLessons()">Start Learning 🚀</button>
+        </div>
+    </header>
+
+    <section class="learning-path" id="lessons">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Learning Journey</h2>
+                <p>Each phase builds on the previous one, taking you from concept to code</p>
+            </div>
+
+            <!-- Phase 1: Foundation -->
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-number">Phase 1</span>
+                    <h3 class="phase-title">Understanding the Problem Space</h3>
+                    <p class="phase-description">Learn how engineers think about problems before writing code</p>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card" data-session="1">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 1</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Problem Definition & Requirements</h4>
+                        <p class="lesson-description">How do we transform an idea into specific, actionable requirements?</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Requirements Gathering</span>
+                            <span class="topic-tag">Problem Analysis</span>
+                            <span class="topic-tag">Constraints</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(1)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="2">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 2</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">User Stories & Use Cases</h4>
+                        <p class="lesson-description">See how we translate user needs into features and functionality</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">User Personas</span>
+                            <span class="topic-tag">User Stories</span>
+                            <span class="topic-tag">Use Cases</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(2)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="3">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 3</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">System Architecture Design</h4>
+                        <p class="lesson-description">Design the blueprint: How will all the pieces fit together?</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Architecture Patterns</span>
+                            <span class="topic-tag">Data Flow</span>
+                            <span class="topic-tag">Tech Stack</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(3)">Start Session →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Technical Foundation -->
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-number">Phase 2</span>
+                    <h3 class="phase-title">Technical Foundation</h3>
+                    <p class="phase-description">Master the core technologies powering your application</p>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card" data-session="4">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 4</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Web Application Basics</h4>
+                        <p class="lesson-description">The HTML/CSS/JavaScript trinity - how they work together</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">HTML Structure</span>
+                            <span class="topic-tag">CSS Styling</span>
+                            <span class="topic-tag">JavaScript Logic</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(4)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="5">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 5</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Firebase & Real-time Databases</h4>
+                        <p class="lesson-description">How data is stored, retrieved, and synchronized in real-time</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Firebase Setup</span>
+                            <span class="topic-tag">Database Structure</span>
+                            <span class="topic-tag">Real-time Sync</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(5)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="6">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 6</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">State Management & Data Flow</h4>
+                        <p class="lesson-description">Track how data moves through your application</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Application State</span>
+                            <span class="topic-tag">Data Flow</span>
+                            <span class="topic-tag">Event Handling</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(6)">Start Session →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Building Blocks -->
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-number">Phase 3</span>
+                    <h3 class="phase-title">Building Blocks</h3>
+                    <p class="phase-description">Deep dive into each component with line-by-line analysis</p>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card" data-session="7">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 7</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Registration System Deep Dive</h4>
+                        <p class="lesson-description">Analyze registration.js line by line</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Form Validation</span>
+                            <span class="topic-tag">User Creation</span>
+                            <span class="topic-tag">Error Handling</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(7)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="8">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 8</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Authentication & Sessions</h4>
+                        <p class="lesson-description">How login.js manages user authentication and sessions</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Authentication</span>
+                            <span class="topic-tag">Session Management</span>
+                            <span class="topic-tag">Security</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(8)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="9">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 9</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Dashboard & Module System</h4>
+                        <p class="lesson-description">Explore dashboard.js and modules-data.js integration</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Dynamic UI</span>
+                            <span class="topic-tag">Module Loading</span>
+                            <span class="topic-tag">User Interface</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(9)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="10">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 10</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Progress Tracking & Game Logic</h4>
+                        <p class="lesson-description">How the app tracks progress and manages game state</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Progress State</span>
+                            <span class="topic-tag">Game Logic</span>
+                            <span class="topic-tag">Leaderboard</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(10)">Start Session →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4: Integration & Polish -->
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-number">Phase 4</span>
+                    <h3 class="phase-title">Integration & Polish</h3>
+                    <p class="phase-description">Connect all the pieces and ship a quality product</p>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card" data-session="11">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 11</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">How Everything Connects</h4>
+                        <p class="lesson-description">See the complete data flow across all files</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">File Dependencies</span>
+                            <span class="topic-tag">Data Flow Maps</span>
+                            <span class="topic-tag">Integration</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(11)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="12">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 12</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Best Practices & Patterns</h4>
+                        <p class="lesson-description">Learn the engineering patterns used throughout the app</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Design Patterns</span>
+                            <span class="topic-tag">Code Quality</span>
+                            <span class="topic-tag">Best Practices</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(12)">Start Session →</button>
+                    </div>
+
+                    <div class="lesson-card" data-session="13">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Session 13</span>
+                            <span class="lesson-status status-locked">🔒</span>
+                        </div>
+                        <h4 class="lesson-title">Debugging & Problem Solving</h4>
+                        <p class="lesson-description">Think like an engineer when things go wrong</p>
+                        <div class="lesson-topics">
+                            <span class="topic-tag">Debugging Tools</span>
+                            <span class="topic-tag">Problem Solving</span>
+                            <span class="topic-tag">Testing</span>
+                        </div>
+                        <button class="lesson-button" onclick="openLesson(13)">Start Session →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="progress-section" id="progress">
+        <div class="container">
+            <h2>Your Progress</h2>
+            <div class="progress-card">
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span class="progress-label">Sessions Completed</span>
+                        <span class="progress-value" id="completedCount">0 / 13</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="progress-label">Current Phase</span>
+                        <span class="progress-value" id="currentPhase">Phase 1</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="progress-label">Overall Progress</span>
+                        <span class="progress-value" id="progressPercent">0%</span>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources-section" id="resources">
+        <div class="container">
+            <h2>Additional Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <span class="resource-icon">📖</span>
+                    <h3>Quick Reference</h3>
+                    <p>Cheat sheets for HTML, CSS, JavaScript, and Firebase</p>
+                    <a href="sessions/reference.html" class="resource-link">View Reference →</a>
+                </div>
+                <div class="resource-card">
+                    <span class="resource-icon">💻</span>
+                    <h3>Code Playground</h3>
+                    <p>Experiment with code snippets from the lessons</p>
+                    <a href="sessions/playground.html" class="resource-link">Open Playground →</a>
+                </div>
+                <div class="resource-card">
+                    <span class="resource-icon">🎯</span>
+                    <h3>Practice Challenges</h3>
+                    <p>Apply what you've learned with hands-on exercises</p>
+                    <a href="sessions/challenges.html" class="resource-link">Start Challenges →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built to teach engineering thinking through real-world application development</p>
+            <p class="footer-note">Learn by doing • Understand by building • Master by teaching</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

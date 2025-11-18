@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 1: Problem Definition & Requirements | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 1 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 1: Foundation</span>
+            <h1>Problem Definition & Requirements</h1>
+            <p class="session-subtitle">How engineers transform ideas into actionable specifications</p>
+        </header>
+
+        <div class="session-content">
+            <!-- Introduction -->
+            <section class="content-section">
+                <h2>🎯 Learning Objectives</h2>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <span class="objective-icon">📝</span>
+                        <p>Understand how to break down a vague idea into specific requirements</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🔍</span>
+                        <p>Learn to identify constraints and edge cases</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🎓</span>
+                        <p>See how your scavenger hunt app started as a concept</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The Engineering Mindset -->
+            <section class="content-section">
+                <h2>💭 The Engineering Mindset</h2>
+                <div class="insight-box">
+                    <p><strong>Key Insight:</strong> Engineers don't just write code. They solve problems. Before a single line of code is written, an engineer must deeply understand:</p>
+                    <ul class="insight-list">
+                        <li><strong>What</strong> problem are we solving?</li>
+                        <li><strong>Who</strong> is this for?</li>
+                        <li><strong>Why</strong> does this matter?</li>
+                        <li><strong>How</strong> will we know it works?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- The Original Problem -->
+            <section class="content-section">
+                <h2>📋 The Original Idea</h2>
+                <p>Let's trace back to how your scavenger hunt app began. The initial concept was probably something like:</p>
+
+                <div class="quote-box">
+                    <p class="quote-text">"I want to build a web app where students can go through different learning modules and track their progress, kind of like a scavenger hunt."</p>
+                </div>
+
+                <p>This is a <strong>great start</strong>, but it's too vague to build from. An engineer's job is to ask questions:</p>
+
+                <div class="questions-list">
+                    <div class="question-item">
+                        <span class="q-icon">❓</span>
+                        <div>
+                            <h4>What are "modules"?</h4>
+                            <p>Are they quizzes? Videos? Reading materials? Challenges?</p>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="q-icon">❓</span>
+                        <div>
+                            <h4>Who are the users?</h4>
+                            <p>Students? Teachers? Admins? What permissions do they need?</p>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="q-icon">❓</span>
+                        <div>
+                            <h4>How is progress tracked?</h4>
+                            <p>Percentages? Checkmarks? Points? Leaderboard?</p>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <span class="q-icon">❓</span>
+                        <div>
+                            <h4>Where is data stored?</h4>
+                            <p>Do we need a database? What happens if multiple users access it?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Breaking Down Requirements -->
+            <section class="content-section">
+                <h2>🔨 Breaking Down Into Requirements</h2>
+                <p>After asking questions, we developed <strong>functional requirements</strong> (what the system must do) and <strong>non-functional requirements</strong> (how well it must do it).</p>
+
+                <div class="requirements-grid">
+                    <div class="requirement-card">
+                        <h3>🎯 Functional Requirements</h3>
+                        <ul>
+                            <li><strong>User Registration:</strong> Users can create accounts with username and password</li>
+                            <li><strong>Authentication:</strong> Secure login/logout system</li>
+                            <li><strong>Dashboard:</strong> Display available modules and progress</li>
+                            <li><strong>Module System:</strong> Present content in sequential modules</li>
+                            <li><strong>Progress Tracking:</strong> Save and display completion status</li>
+                            <li><strong>Leaderboard:</strong> Show rankings based on completion</li>
+                            <li><strong>Admin Panel:</strong> Manage users and content</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h3>⚡ Non-Functional Requirements</h3>
+                        <ul>
+                            <li><strong>Performance:</strong> Pages load in under 2 seconds</li>
+                            <li><strong>Security:</strong> Passwords are hashed, data is validated</li>
+                            <li><strong>Usability:</strong> Clean, intuitive interface</li>
+                            <li><strong>Scalability:</strong> Support multiple concurrent users</li>
+                            <li><strong>Accessibility:</strong> Works on mobile and desktop</li>
+                            <li><strong>Reliability:</strong> Data persists across sessions</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Constraints & Trade-offs -->
+            <section class="content-section">
+                <h2>⚖️ Constraints & Trade-offs</h2>
+                <p>Every project has constraints. Recognizing them early helps make better decisions:</p>
+
+                <div class="constraints-box">
+                    <div class="constraint-item">
+                        <h4>💰 Budget Constraint</h4>
+                        <p><strong>Decision:</strong> Use Firebase (free tier) instead of expensive cloud hosting</p>
+                        <p class="trade-off"><em>Trade-off: Limited to Firebase features, but zero hosting cost</em></p>
+                    </div>
+                    <div class="constraint-item">
+                        <h4>⏱️ Time Constraint</h4>
+                        <p><strong>Decision:</strong> Use vanilla JavaScript instead of learning React</p>
+                        <p class="trade-off"><em>Trade-off: More manual DOM manipulation, but faster development</em></p>
+                    </div>
+                    <div class="constraint-item">
+                        <h4>📚 Knowledge Constraint</h4>
+                        <p><strong>Decision:</strong> Use HTML/CSS/JS (familiar) rather than complex frameworks</p>
+                        <p class="trade-off"><em>Trade-off: Less sophisticated, but fully understood</em></p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p><strong>Engineering Wisdom:</strong> Perfect is the enemy of done. The best solution is one that meets requirements within constraints, not one with every possible feature.</p>
+                </div>
+            </section>
+
+            <!-- Real Requirements Document -->
+            <section class="content-section">
+                <h2>📄 From Idea to Specification</h2>
+                <p>Here's how we might document this formally:</p>
+
+                <div class="spec-document">
+                    <h3>Project: Educational Scavenger Hunt Web App</h3>
+
+                    <div class="spec-section">
+                        <h4>1. Project Overview</h4>
+                        <p><strong>Purpose:</strong> Create an interactive learning platform where students progress through educational modules</p>
+                        <p><strong>Target Users:</strong> Students (primary), Teachers/Admins (secondary)</p>
+                        <p><strong>Success Metrics:</strong> User engagement, completion rates, ease of use</p>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>2. Core Features (MVP)</h4>
+                        <ul>
+                            <li>User registration and authentication</li>
+                            <li>Display 10 educational modules with titles and descriptions</li>
+                            <li>Track completion status per user</li>
+                            <li>Simple leaderboard showing top performers</li>
+                            <li>Basic admin panel for user management</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>3. Technical Stack</h4>
+                        <ul>
+                            <li><strong>Frontend:</strong> HTML5, CSS3, Vanilla JavaScript</li>
+                            <li><strong>Backend/Database:</strong> Firebase (Authentication + Realtime Database)</li>
+                            <li><strong>Hosting:</strong> Firebase Hosting or Netlify</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>4. User Flows</h4>
+                        <ul>
+                            <li><strong>New User:</strong> Register → Login → View Dashboard → Complete Modules</li>
+                            <li><strong>Returning User:</strong> Login → Continue from last module</li>
+                            <li><strong>Admin:</strong> Login → Access admin panel → Manage users</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section class="content-section">
+                <h2>🎓 Key Takeaways</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <h4>1. Ask Questions First</h4>
+                        <p>Never assume you understand the problem. Ask who, what, why, when, where, how.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>2. Write It Down</h4>
+                        <p>Documented requirements prevent misunderstandings and scope creep.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>3. Identify Constraints</h4>
+                        <p>Budget, time, and knowledge limitations shape your solution.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>4. Start Simple (MVP)</h4>
+                        <p>Build the minimum viable product first, then iterate.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>5. Think About Users</h4>
+                        <p>Every decision should consider the user experience.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>6. Define Success</h4>
+                        <p>How will you know when the project is complete and working?</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Exercise -->
+            <section class="content-section exercise-section">
+                <h2>🏋️ Practice Exercise</h2>
+                <div class="exercise-box">
+                    <h3>Define Your Own Project</h3>
+                    <p>Think of a simple app idea (e.g., "A todo list app" or "A recipe sharing site"). Write down:</p>
+                    <ol>
+                        <li>5 functional requirements (what it must do)</li>
+                        <li>3 non-functional requirements (how well it does it)</li>
+                        <li>3 constraints you might face</li>
+                        <li>The user flow for the main action</li>
+                    </ol>
+                    <p>This exercise trains you to think like an engineer before coding.</p>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='../index.html'">
+                    ← Back to Overview
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            // Mark session as complete
+            if (window.opener && window.opener.learningProgress) {
+                window.opener.learningProgress.markSessionComplete(1);
+            } else {
+                const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+                if (!progress.completedSessions.includes(1)) {
+                    progress.completedSessions.push(1);
+                }
+                localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+            }
+
+            // Show completion message
+            alert('🎉 Session 1 completed! You\'ve unlocked Session 2.');
+
+            // Navigate to Session 2
+            window.location.href = 'session-2.html';
+        }
+    </script>
+</body>
+</html>

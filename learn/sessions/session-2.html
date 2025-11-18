@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 2: User Stories & Use Cases | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 2 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 1: Foundation</span>
+            <h1>User Stories & Use Cases</h1>
+            <p class="session-subtitle">Translating user needs into actionable features</p>
+        </header>
+
+        <div class="session-content">
+            <!-- Introduction -->
+            <section class="content-section">
+                <h2>🎯 Learning Objectives</h2>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <span class="objective-icon">👥</span>
+                        <p>Create user personas to understand different types of users</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">📖</span>
+                        <p>Write user stories in the "As a... I want... So that..." format</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🗺️</span>
+                        <p>Map user journeys through your scavenger hunt app</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Understanding Users -->
+            <section class="content-section">
+                <h2>👤 Who Are We Building For?</h2>
+                <div class="insight-box">
+                    <p><strong>Core Principle:</strong> You are not your user. Assumptions about what users want often lead to features nobody uses. Instead, we create <em>personas</em> - fictional but realistic representations of our target users.</p>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--text-primary);">Personas for Our Scavenger Hunt App</h3>
+
+                <div class="questions-list">
+                    <div class="question-item">
+                        <span class="q-icon">🎓</span>
+                        <div>
+                            <h4>Sarah - The Eager Learner</h4>
+                            <p><strong>Age:</strong> 19, College Student<br>
+                            <strong>Goal:</strong> Complete all modules to master the material<br>
+                            <strong>Pain Points:</strong> Gets frustrated if the interface is confusing; likes to see progress clearly<br>
+                            <strong>Tech Savvy:</strong> Medium - comfortable with basic web apps</p>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <span class="q-icon">🏆</span>
+                        <div>
+                            <h4>Marcus - The Competitor</h4>
+                            <p><strong>Age:</strong> 22, CS Student<br>
+                            <strong>Goal:</strong> Top the leaderboard and complete modules fastest<br>
+                            <strong>Pain Points:</strong> Dislikes slow-loading pages; wants instant feedback<br>
+                            <strong>Tech Savvy:</strong> High - expects responsive, modern UX</p>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <span class="q-icon">👨‍🏫</span>
+                        <div>
+                            <h4>Professor Chen - The Administrator</h4>
+                            <p><strong>Age:</strong> 45, Course Instructor<br>
+                            <strong>Goal:</strong> Monitor student progress and manage users<br>
+                            <strong>Pain Points:</strong> Needs simple admin tools; doesn't have time for complex systems<br>
+                            <strong>Tech Savvy:</strong> Low-Medium - prefers intuitive interfaces</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Stories -->
+            <section class="content-section">
+                <h2>📝 Writing User Stories</h2>
+                <p>User stories follow a simple template that keeps focus on user value:</p>
+
+                <div class="quote-box">
+                    <p class="quote-text">"As a [persona], I want [action], so that [benefit]."</p>
+                </div>
+
+                <p>This format forces us to think about <strong>who</strong> needs the feature, <strong>what</strong> they need, and <strong>why</strong> it matters.</p>
+
+                <h3 style="margin-top: 2rem; color: var(--text-primary);">User Stories for Our App</h3>
+
+                <div class="spec-document">
+                    <div class="spec-section">
+                        <h4>🔐 Authentication & Registration</h4>
+                        <ul>
+                            <li><strong>Story 1:</strong> As a new student, I want to create an account, so that I can track my progress</li>
+                            <li><strong>Story 2:</strong> As a returning student, I want to log in securely, so that I can continue where I left off</li>
+                            <li><strong>Story 3:</strong> As a user, I want clear error messages if login fails, so that I know what went wrong</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>📊 Dashboard & Progress</h4>
+                        <ul>
+                            <li><strong>Story 4:</strong> As a student, I want to see all available modules on my dashboard, so that I know what content is available</li>
+                            <li><strong>Story 5:</strong> As a student, I want to see my completion percentage, so that I can track my progress</li>
+                            <li><strong>Story 6:</strong> As a student, I want visual indicators (checkmarks) for completed modules, so that I can easily see what's done</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>📚 Learning Experience</h4>
+                        <ul>
+                            <li><strong>Story 7:</strong> As a student, I want modules to be sequential, so that I learn concepts in the right order</li>
+                            <li><strong>Story 8:</strong> As a student, I want module content to be clear and readable, so that I can understand the material</li>
+                            <li><strong>Story 9:</strong> As a student, I want my progress to save automatically, so that I don't lose my place</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>🏆 Competition & Motivation</h4>
+                        <ul>
+                            <li><strong>Story 10:</strong> As a competitive student, I want to see a leaderboard, so that I can compare my progress with peers</li>
+                            <li><strong>Story 11:</strong> As a student, I want encouragement when I complete modules, so that I stay motivated</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h4>⚙️ Administration</h4>
+                        <ul>
+                            <li><strong>Story 12:</strong> As an admin, I want to view all registered users, so that I can monitor engagement</li>
+                            <li><strong>Story 13:</strong> As an admin, I want to see user progress at a glance, so that I can identify struggling students</li>
+                            <li><strong>Story 14:</strong> As an admin, I want to delete/manage users, so that I can maintain the system</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section class="content-section">
+                <h2>🗺️ Use Cases: The Step-by-Step Journey</h2>
+                <p>While user stories describe <em>what</em> users want, use cases describe <em>how</em> they achieve it - the exact steps through the system.</p>
+
+                <div class="constraint-item">
+                    <h4>Use Case 1: Student Registration</h4>
+                    <p><strong>Actor:</strong> New Student (Sarah)</p>
+                    <p><strong>Precondition:</strong> User has access to the website</p>
+                    <p><strong>Main Flow:</strong></p>
+                    <ol>
+                        <li>User navigates to the registration page (<code>index.html</code>)</li>
+                        <li>User enters username, email, and password</li>
+                        <li>System validates input (checks for empty fields, password strength)</li>
+                        <li>System creates account in Firebase Authentication</li>
+                        <li>System creates user profile in Firebase Realtime Database</li>
+                        <li>System redirects user to dashboard</li>
+                    </ol>
+                    <p><strong>Postcondition:</strong> User account exists and user is logged in</p>
+                    <p class="trade-off"><strong>Alternative Flow:</strong> If username exists → Show error "Username already taken"</p>
+                    <p class="trade-off"><strong>Alternative Flow:</strong> If password too weak → Show error "Password must be at least 6 characters"</p>
+                </div>
+
+                <div class="constraint-item">
+                    <h4>Use Case 2: Completing a Module</h4>
+                    <p><strong>Actor:</strong> Logged-in Student (Marcus)</p>
+                    <p><strong>Precondition:</strong> User is on the dashboard</p>
+                    <p><strong>Main Flow:</strong></p>
+                    <ol>
+                        <li>User clicks on a module card</li>
+                        <li>System displays module content in a modal/new page</li>
+                        <li>User reads the content</li>
+                        <li>User clicks "Mark as Complete" or complete button</li>
+                        <li>System updates user's progress in Firebase</li>
+                        <li>System shows checkmark on module card</li>
+                        <li>System updates progress percentage</li>
+                        <li>System updates leaderboard ranking</li>
+                    </ol>
+                    <p><strong>Postcondition:</strong> Module is marked complete; progress is saved</p>
+                </div>
+
+                <div class="constraint-item">
+                    <h4>Use Case 3: Admin Viewing User Progress</h4>
+                    <p><strong>Actor:</strong> Administrator (Professor Chen)</p>
+                    <p><strong>Precondition:</strong> Admin is logged in with admin privileges</p>
+                    <p><strong>Main Flow:</strong></p>
+                    <ol>
+                        <li>Admin navigates to admin panel (<code>admin.html</code>)</li>
+                        <li>System fetches all users from Firebase</li>
+                        <li>System displays users in a table with username, progress %, completion status</li>
+                        <li>Admin can click on a user to see detailed progress</li>
+                        <li>System shows which modules the user has completed</li>
+                    </ol>
+                    <p><strong>Postcondition:</strong> Admin has visibility into user progress</p>
+                </div>
+            </section>
+
+            <!-- Mapping to Code -->
+            <section class="content-section">
+                <h2>💻 From Stories to Code</h2>
+                <div class="insight-box">
+                    <p><strong>The Connection:</strong> Each user story directly influenced the code you see in the app. Let's trace the connection:</p>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>User Story</th>
+                            <th>File(s) That Implement It</th>
+                            <th>Key Code Elements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>As a new student, I want to create an account...</td>
+                            <td><code>index.html</code><br><code>registration.js</code></td>
+                            <td>Registration form, Firebase auth, validation logic</td>
+                        </tr>
+                        <tr>
+                            <td>As a returning student, I want to log in securely...</td>
+                            <td><code>login.html</code><br><code>login.js</code></td>
+                            <td>Login form, session management, auth checks</td>
+                        </tr>
+                        <tr>
+                            <td>As a student, I want to see all modules...</td>
+                            <td><code>dashboard.html</code><br><code>dashboard.js</code><br><code>modules-data.js</code></td>
+                            <td>Module cards generation, dynamic rendering</td>
+                        </tr>
+                        <tr>
+                            <td>As a student, I want to see my completion %...</td>
+                            <td><code>dashboard.js</code></td>
+                            <td>Progress calculation, DOM updates</td>
+                        </tr>
+                        <tr>
+                            <td>As a competitive student, I want a leaderboard...</td>
+                            <td><code>leaderboard.html</code><br><code>leaderboard.js</code></td>
+                            <td>Sorting users by progress, ranking display</td>
+                        </tr>
+                        <tr>
+                            <td>As an admin, I want to manage users...</td>
+                            <td><code>admin.html</code><br><code>admin.js</code></td>
+                            <td>User table, delete/edit functions, Firebase queries</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 1.5rem;"><strong>This is engineering thinking:</strong> Every line of code exists to serve a user story. No feature is built "just because" - it's built because a specific user needs it to accomplish a specific goal.</p>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section class="content-section">
+                <h2>🎓 Key Takeaways</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <h4>1. Know Your Users</h4>
+                        <p>Create personas to represent different user types and their needs</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>2. Use the User Story Format</h4>
+                        <p>"As a [who], I want [what], so that [why]" keeps focus on value</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>3. Detail the Journey</h4>
+                        <p>Use cases break down the step-by-step flow through your system</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>4. Connect Stories to Code</h4>
+                        <p>Every feature should trace back to a user need</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>5. Think Edge Cases</h4>
+                        <p>Consider alternative flows when things go wrong</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>6. Prioritize Ruthlessly</h4>
+                        <p>Not all stories make the first version. Build what matters most</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Exercise -->
+            <section class="content-section exercise-section">
+                <h2>🏋️ Practice Exercise</h2>
+                <div class="exercise-box">
+                    <h3>Create User Stories for a New Feature</h3>
+                    <p>Imagine we want to add a "Notes" feature where students can save notes while completing modules. Write:</p>
+                    <ol>
+                        <li>Two user personas who would use this feature</li>
+                        <li>Three user stories describing what they want</li>
+                        <li>One complete use case showing the step-by-step flow</li>
+                        <li>List which files would need to be created/modified</li>
+                    </ol>
+                    <p>This trains you to think from user needs to technical implementation.</p>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='session-1.html'">
+                    ← Previous Session
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+            if (!progress.completedSessions.includes(2)) {
+                progress.completedSessions.push(2);
+            }
+            localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+
+            alert('🎉 Session 2 completed! You\'ve unlocked Session 3.');
+            window.location.href = 'session-3.html';
+        }
+    </script>
+</body>
+</html>

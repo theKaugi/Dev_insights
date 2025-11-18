@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 3: System Architecture Design | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 3 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 1: Foundation</span>
+            <h1>System Architecture Design</h1>
+            <p class="session-subtitle">Creating the blueprint: How all the pieces fit together</p>
+        </header>
+
+        <div class="session-content">
+            <section class="content-section">
+                <h2>🎯 Learning Objectives</h2>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <span class="objective-icon">🏗️</span>
+                        <p>Understand the overall architecture of the scavenger hunt app</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">📊</span>
+                        <p>Learn how data flows through the system</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🔧</span>
+                        <p>Explore the technology stack decisions</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>🏗️ High-Level Architecture</h2>
+                <div class="insight-box">
+                    <p><strong>Coming Soon:</strong> This session will cover system architecture, component diagrams, and data flow patterns used in the scavenger hunt application.</p>
+                    <p>Topics include:</p>
+                    <ul class="insight-list">
+                        <li>Client-Server Architecture</li>
+                        <li>Firebase as Backend-as-a-Service</li>
+                        <li>Component breakdown and relationships</li>
+                        <li>Data flow diagrams</li>
+                        <li>Security architecture</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section exercise-section">
+                <h2>📝 Session Preview</h2>
+                <div class="exercise-box">
+                    <h3>What You'll Learn</h3>
+                    <p>This session is currently being developed. It will provide a comprehensive look at how the scavenger hunt application is architected, including:</p>
+                    <ul>
+                        <li>Why we chose a client-side architecture</li>
+                        <li>How Firebase fits into the system</li>
+                        <li>The relationship between HTML pages</li>
+                        <li>Data persistence and synchronization strategies</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='session-2.html'">
+                    ← Previous Session
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Mark Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+            if (!progress.completedSessions.includes(3)) {
+                progress.completedSessions.push(3);
+            }
+            localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+            alert('🎉 Session 3 marked complete! Session 4 unlocked.');
+            window.location.href = 'session-4.html';
+        }
+    </script>
+</body>
+</html>

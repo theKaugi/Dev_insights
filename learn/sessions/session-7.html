@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 7: Registration System Deep Dive | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 7 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 3: Building Blocks</span>
+            <h1>Registration System Deep Dive</h1>
+            <p class="session-subtitle">Analyzing registration.js line by line - from concept to code</p>
+        </header>
+
+        <div class="session-content">
+            <!-- Introduction -->
+            <section class="content-section">
+                <h2>🎯 Learning Objectives</h2>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <span class="objective-icon">🔍</span>
+                        <p>Understand every line of registration.js and its purpose</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🔗</span>
+                        <p>See how JavaScript interacts with HTML and Firebase</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🎨</span>
+                        <p>Learn common patterns: validation, async/await, error handling</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- File Overview -->
+            <section class="content-section">
+                <h2>📁 File Overview: registration.js</h2>
+                <div class="insight-box">
+                    <p><strong>Location:</strong> <code>/registration.js</code> (226 lines)</p>
+                    <p><strong>Purpose:</strong> Handles team registration for the scavenger hunt app</p>
+                    <p><strong>Depends On:</strong></p>
+                    <ul class="insight-list">
+                        <li><code>firebase-config.js</code> - Firebase connection</li>
+                        <li><code>index.html</code> - HTML form elements</li>
+                        <li>Firebase Realtime Database - Data storage</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--text-primary);">What This File Does</h3>
+                <div class="requirements-grid">
+                    <div class="requirement-card">
+                        <h3>✅ Main Responsibilities</h3>
+                        <ul>
+                            <li>Show/hide registration modal</li>
+                            <li>Generate unique team codes and PINs</li>
+                            <li>Validate form inputs</li>
+                            <li>Check for duplicate emails</li>
+                            <li>Save team data to Firebase</li>
+                            <li>Initialize progress tracking structure</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h3>🔧 Key Functions</h3>
+                        <ul>
+                            <li><code>showRegistrationForm()</code></li>
+                            <li><code>hideRegistrationForm()</code></li>
+                            <li><code>generateTeamCode()</code></li>
+                            <li><code>generateAccessPin()</code></li>
+                            <li><code>initializeTeamProgress()</code></li>
+                            <li><code>handleRegistration()</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Line by Line Analysis -->
+            <section class="content-section">
+                <h2>🔬 Line-by-Line Code Analysis</h2>
+                <p>Let's walk through each section of code and understand what it does and <em>why</em> it's written this way.</p>
+
+                <!-- Section 1: Modal Controls -->
+                <div class="constraint-item">
+                    <h4>Section 1: Modal Show/Hide (Lines 5-17)</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Displays the registration form to the user</span>
+<span class="code-highlight">function showRegistrationForm() {</span>
+    <span class="code-annotation">// Get the modal element by its ID from index.html</span>
+    document.getElementById('registrationModal').style.display = 'block';
+
+    <span class="code-annotation">// Prevent scrolling while modal is open (UX improvement)</span>
+    document.body.style.overflow = 'hidden';
+}
+
+<span class="code-annotation">// Why: Closes the modal and resets everything</span>
+function hideRegistrationForm() {
+    document.getElementById('registrationModal').style.display = 'none';
+
+    <span class="code-annotation">// Re-enable scrolling</span>
+    document.body.style.overflow = 'auto';
+
+    <span class="code-annotation">// Clear all form fields (prevents data from persisting)</span>
+    document.getElementById('registrationForm').reset();
+
+    <span class="code-annotation">// Hide the additional members section</span>
+    document.getElementById('additionalMembersSection').style.display = 'none';
+
+    <span class="code-annotation">// Clear any error/success messages</span>
+    hideFormMessage();
+}
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Key Concepts:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>DOM Manipulation:</strong> <code>document.getElementById()</code> finds HTML elements</li>
+                            <li><strong>Style Changes:</strong> <code>.style.display</code> controls visibility</li>
+                            <li><strong>Form Reset:</strong> <code>.reset()</code> clears all input fields</li>
+                            <li><strong>UX Detail:</strong> Disabling body scroll prevents weird scrolling behavior behind modals</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 2: Outside Click Handler -->
+                <div class="constraint-item">
+                    <h4>Section 2: Outside Click Handler (Lines 20-25)</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Allow users to close modal by clicking outside it (common UX pattern)</span>
+<span class="code-highlight">window.onclick = function(event) {</span>
+    const modal = document.getElementById('registrationModal');
+
+    <span class="code-annotation">// If the clicked element IS the modal background (not its children)</span>
+    if (event.target === modal) {
+        hideRegistrationForm();
+    }
+}
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Key Concepts:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>Event Listener:</strong> <code>window.onclick</code> catches all clicks on the page</li>
+                            <li><strong>Event Target:</strong> <code>event.target</code> tells us exactly what was clicked</li>
+                            <li><strong>Comparison:</strong> Only close if the background was clicked, not the form itself</li>
+                            <li><strong>UX Pattern:</strong> Industry standard - click outside to close</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 3: Team Code Generator -->
+                <div class="constraint-item">
+                    <h4>Section 3: Team Code Generator (Lines 28-32)</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Create a unique identifier for each team</span>
+<span class="code-highlight">function generateTeamCode() {</span>
+    <span class="code-annotation">// Get current timestamp in base 36 (more compact than base 10)</span>
+    const timestamp = Date.now().toString(36);
+
+    <span class="code-annotation">// Generate random string (5 characters)</span>
+    const random = Math.random().toString(36).substring(2, 7);
+
+    <span class="code-annotation">// Combine and format: "TEAM-abc123xyz-def45"</span>
+    return `TEAM-${timestamp}-${random}`.toUpperCase();
+}
+
+<span class="code-annotation">// Example output: "TEAM-LX2K9H7-4K2P9"</span>
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Why This Approach?</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>Timestamp:</strong> Ensures codes are unique by time (milliseconds precision)</li>
+                            <li><strong>Base 36:</strong> Uses 0-9 and A-Z = shorter strings than base 10</li>
+                            <li><strong>Random Component:</strong> Extra safety against collisions if two teams register at same millisecond</li>
+                            <li><strong>Format:</strong> "TEAM-" prefix makes it clear what this code is for</li>
+                            <li><strong>Trade-off:</strong> Not cryptographically secure, but good enough for this use case</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 4: PIN Generator -->
+                <div class="constraint-item">
+                    <h4>Section 4: Access PIN Generator (Lines 35-37)</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Create a 6-digit PIN for login security</span>
+<span class="code-highlight">function generateAccessPin() {</span>
+    <span class="code-annotation">// Math.random() generates 0-1, multiply by 900000, add 100000</span>
+    <span class="code-annotation">// Result: Always a number between 100000 and 999999 (6 digits)</span>
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+<span class="code-annotation">// Example outputs: "523891", "100042", "999999"</span>
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>The Math Behind It:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>Math.random():</strong> Returns 0.0 to 0.999...</li>
+                            <li><strong>* 900000:</strong> Scales to 0 to 899999.999...</li>
+                            <li><strong>+ 100000:</strong> Shifts range to 100000 to 999999.999...</li>
+                            <li><strong>Math.floor():</strong> Rounds down to integer</li>
+                            <li><strong>.toString():</strong> Converts number to string (easier to display)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 5: Form Messages -->
+                <div class="constraint-item">
+                    <h4>Section 5: Form Messages (Lines 40-51)</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Show success or error messages to the user</span>
+<span class="code-highlight">function showFormMessage(message, type) {</span>
+    const messageDiv = document.getElementById('formMessage');
+
+    <span class="code-annotation">// Set the message text</span>
+    messageDiv.textContent = message;
+
+    <span class="code-annotation">// Add CSS class based on type ('success' or 'error')</span>
+    <span class="code-annotation">// CSS will style them differently (green vs red)</span>
+    messageDiv.className = `form-message ${type}`;
+
+    <span class="code-annotation">// Make it visible</span>
+    messageDiv.style.display = 'block';
+}
+
+function hideFormMessage() {
+    const messageDiv = document.getElementById('formMessage');
+    messageDiv.style.display = 'none';
+}
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Pattern: Separation of Concerns</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>JavaScript:</strong> Handles logic (show/hide, which message)</li>
+                            <li><strong>CSS:</strong> Handles appearance (colors, fonts, positioning)</li>
+                            <li><strong>HTML:</strong> Provides the structure (the div element)</li>
+                            <li><strong>Benefit:</strong> Change styling without touching JavaScript code</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 6: Progress Initialization -->
+                <div class="constraint-item">
+                    <h4>Section 6: Progress Structure (Lines 54-88) - THE MOST IMPORTANT PART</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Set up the data structure to track team progress</span>
+<span class="code-annotation">// This is a perfect example of "designing your data model"</span>
+<span class="code-highlight">function initializeTeamProgress() {</span>
+    <span class="code-annotation">// Start with an empty object to hold all module progress</span>
+    const progress = {};
+
+    <span class="code-annotation">// Loop through 6 modules</span>
+    for (let i = 1; i <= 6; i++) {
+        const moduleId = `module${i}`;  <span class="code-annotation">// Creates: "module1", "module2", etc.</span>
+
+        <span class="code-annotation">// For each module, create this structure:</span>
+        progress[moduleId] = {
+            unlocked: i === 1,  <span class="code-annotation">// Only module 1 starts unlocked</span>
+            completed: false,    <span class="code-annotation">// Nothing is completed yet</span>
+            questionsCorrect: 0, <span class="code-annotation">// Track how many questions answered correctly</span>
+
+            <span class="code-annotation">// Each module has 3 questions, each tracked separately:</span>
+            q1: {
+                answered: false,     <span class="code-annotation">// Has the user attempted this question?</span>
+                correct: false,      <span class="code-annotation">// Did they get it right?</span>
+                points: 0,           <span class="code-annotation">// Points earned (could vary by question)</span>
+                attempts: 0,         <span class="code-annotation">// How many times did they try?</span>
+                lastAttempt: null    <span class="code-annotation">// Timestamp of last attempt</span>
+            },
+            q2: { /* same structure */ },
+            q3: { /* same structure */ }
+        };
+    }
+
+    return progress;
+}
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>This is Engineering Thinking at Its Best:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>Scalability:</strong> Easy to add more modules - just change the loop</li>
+                            <li><strong>Consistency:</strong> Every module has the exact same structure</li>
+                            <li><strong>Future-Proof:</strong> Tracks attempts and timestamps for analytics later</li>
+                            <li><strong>Nested Data:</strong> Organized hierarchically: Team → Module → Question</li>
+                            <li><strong>Trade-off:</strong> More detailed than needed now, but allows future features</li>
+                        </ul>
+                    </div>
+
+                    <div class="quote-box">
+                        <p class="quote-text">This data structure is the <strong>backbone</strong> of the entire app. Dashboard reads it, leaderboard sorts by it, admin panel displays it. Get this right, and everything else becomes easier.</p>
+                    </div>
+                </div>
+
+                <!-- Section 7: Main Handler -->
+                <div class="constraint-item">
+                    <h4>Section 7: Main Registration Handler (Lines 91-209) - THE BRAIN</h4>
+
+                    <div class="code-block">
+<span class="code-annotation">// Why: Handle the entire registration process from form submit to database save</span>
+<span class="code-annotation">// This is an ASYNC function - it waits for Firebase responses</span>
+<span class="code-highlight">async function handleRegistration(event) {</span>
+    <span class="code-annotation">// Prevent default form submission (which would reload the page)</span>
+    event.preventDefault();
+
+    <span class="code-annotation">// === UI FEEDBACK STEP ===</span>
+    <span class="code-annotation">// Get button elements to show loading state</span>
+    const submitBtn = document.getElementById('submitBtn');
+    const submitText = document.getElementById('submitText');
+    const submitLoader = document.getElementById('submitLoader');
+
+    <span class="code-annotation">// Disable button, show spinner (prevents double-submission)</span>
+    submitBtn.disabled = true;
+    submitText.style.display = 'none';
+    submitLoader.style.display = 'inline';
+    hideFormMessage();
+                    </div>
+
+                    <p style="margin-top: 1rem;"><strong>Why async/await?</strong> Firebase operations take time (network requests). <code>async/await</code> lets us write asynchronous code that <em>reads</em> like synchronous code.</p>
+
+                    <div class="code-block">
+    try {
+        <span class="code-annotation">// === SAFETY CHECK ===</span>
+        if (!window.db) {
+            throw new Error('Database connection not available...');
+        }
+
+        <span class="code-annotation">// === DATA COLLECTION ===</span>
+        <span class="code-annotation">// .trim() removes leading/trailing spaces</span>
+        <span class="code-annotation">// .toLowerCase() normalizes emails for comparison</span>
+        const teamName = document.getElementById('teamName').value.trim();
+        const leaderName = document.getElementById('teamLeaderName').value.trim();
+        const leaderEmail = document.getElementById('teamLeaderEmail').value.trim().toLowerCase();
+        const leaderPhone = document.getElementById('teamLeaderPhone').value.trim();
+        <span class="code-annotation">// ... collect all other fields ...</span>
+
+        <span class="code-annotation">// === VALIDATION ===</span>
+        if (!teamName || !leaderName || !leaderEmail || !leaderPhone || !member2Name || !member3Name) {
+            throw new Error('Please fill in all required fields...');
+        }
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Validation Best Practices Shown Here:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>Client-side validation:</strong> Fast feedback, good UX</li>
+                            <li><strong>Data normalization:</strong> <code>.trim()</code> and <code>.toLowerCase()</code></li>
+                            <li><strong>Clear error messages:</strong> Tell user exactly what's wrong</li>
+                            <li><strong>Defensive programming:</strong> Check Firebase connection first</li>
+                        </ul>
+                    </div>
+
+                    <div class="code-block">
+        <span class="code-annotation">// === EMAIL UNIQUENESS CHECK ===</span>
+        <span class="code-annotation">// Query Firebase to see if this email already exists</span>
+        const teamsRef = window.db.ref('teams');
+        const emailSnapshot = await teamsRef
+            .orderByChild('teamLeader/email')  <span class="code-annotation">// Search by nested field</span>
+            .equalTo(leaderEmail)               <span class="code-annotation">// Find exact match</span>
+            .once('value');                     <span class="code-annotation">// Read once (not real-time)</span>
+
+        if (emailSnapshot.exists()) {
+            throw new Error('This email is already registered...');
+        }
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Firebase Query Pattern:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>orderByChild():</strong> Which field to search by</li>
+                            <li><strong>equalTo():</strong> What value to match</li>
+                            <li><strong>once('value'):</strong> Read data one time</li>
+                            <li><strong>await:</strong> Wait for Firebase response before continuing</li>
+                            <li><strong>Why:</strong> Prevents duplicate accounts from same email</li>
+                        </ul>
+                    </div>
+
+                    <div class="code-block">
+        <span class="code-annotation">// === CREATE DATA OBJECT ===</span>
+        const formData = {
+            teamName: teamName,
+            teamCode: generateTeamCode(),          <span class="code-annotation">// Call our generator function</span>
+            accessPin: generateAccessPin(),         <span class="code-annotation">// Call our PIN generator</span>
+            teamSize: 3,
+            teamLeader: {                          <span class="code-annotation">// Nested object for leader info</span>
+                name: leaderName,
+                email: leaderEmail,
+                phone: leaderPhone
+            },
+            members: [                             <span class="code-annotation">// Array of member objects</span>
+                { name: leaderName, email: leaderEmail, role: 'leader' },
+                { name: member2Name, email: member2Email || '', role: 'member' },
+                { name: member3Name, email: member3Email || '', role: 'member' }
+            ],
+            organization: organization,
+            registrationDate: new Date().toISOString(),  <span class="code-annotation">// ISO format timestamp</span>
+            status: 'registered',
+            totalPoints: 0,
+            checkpointsCompleted: 0,
+            progress: initializeTeamProgress()     <span class="code-annotation">// Call our progress initializer</span>
+        };
+
+        <span class="code-annotation">// === SAVE TO DATABASE ===</span>
+        const newTeamRef = teamsRef.push();        <span class="code-annotation">// Create new unique key</span>
+        await newTeamRef.set(formData);            <span class="code-annotation">// Save data to Firebase</span>
+                    </div>
+
+                    <div class="insight-box">
+                        <p><strong>Data Structure Design:</strong></p>
+                        <ul class="insight-list">
+                            <li><strong>Flat vs Nested:</strong> Leader info is nested, makes querying easier</li>
+                            <li><strong>Arrays:</strong> Members stored as array for easy iteration</li>
+                            <li><strong>Defaults:</strong> Start with 0 points, 'registered' status</li>
+                            <li><strong>ISO Timestamps:</strong> Standard format, works across timezones</li>
+                        </ul>
+                    </div>
+
+                    <div class="code-block">
+        <span class="code-annotation">// === SUCCESS FEEDBACK ===</span>
+        const successMessage = `
+✅ Registration Successful!
+
+Team Name: ${formData.teamName}
+Team Code: ${formData.teamCode}
+Access PIN: ${formData.accessPin}
+
+IMPORTANT: Save these credentials!
+        `;
+
+        showFormMessage(successMessage, 'success');
+
+        <span class="code-annotation">// Auto-redirect after 8 seconds</span>
+        setTimeout(() => {
+            if (confirm('Registration complete! Would you like to login now?')) {
+                window.location.href = 'login.html';
+            } else {
+                hideRegistrationForm();
+            }
+        }, 8000);
+
+    } catch (error) {
+        <span class="code-annotation">// === ERROR HANDLING ===</span>
+        console.error('Registration error:', error);
+        showFormMessage(`Error: ${error.message}`, 'error');
+
+        <span class="code-annotation">// Re-enable button so user can try again</span>
+        submitBtn.disabled = false;
+        submitText.style.display = 'inline';
+        submitLoader.style.display = 'none';
+    }
+}
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It All Connects -->
+            <section class="content-section">
+                <h2>🔗 How registration.js Connects to Other Files</h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>File</th>
+                            <th>Connection Point</th>
+                            <th>Data Flow</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>index.html</code></td>
+                            <td>Form elements with IDs: <code>teamName</code>, <code>teamLeaderEmail</code>, etc.</td>
+                            <td>JS reads values from HTML inputs</td>
+                        </tr>
+                        <tr>
+                            <td><code>firebase-config.js</code></td>
+                            <td>Global <code>window.db</code> object</td>
+                            <td>JS uses db connection to save data</td>
+                        </tr>
+                        <tr>
+                            <td><code>styles.css</code></td>
+                            <td>CSS classes: <code>.form-message.success</code>, <code>.form-message.error</code></td>
+                            <td>JS adds classes, CSS styles them</td>
+                        </tr>
+                        <tr>
+                            <td><code>login.html</code></td>
+                            <td>Redirects after registration</td>
+                            <td>User flows from registration → login</td>
+                        </tr>
+                        <tr>
+                            <td>Firebase Database</td>
+                            <td><code>teams/</code> node</td>
+                            <td>JS writes team data, other pages read it</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section class="content-section">
+                <h2>🎓 Key Takeaways from This Code</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <h4>1. Plan Your Data First</h4>
+                        <p>The progress structure is designed before any UI code - data model drives everything</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>2. Defensive Programming</h4>
+                        <p>Check if Firebase exists, validate inputs, handle errors - assume things can fail</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>3. User Feedback is Critical</h4>
+                        <p>Loading states, success messages, error messages - always tell the user what's happening</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>4. Async/Await Pattern</h4>
+                        <p>Modern way to handle asynchronous operations - cleaner than callback hell</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>5. Separation of Concerns</h4>
+                        <p>HTML = structure, CSS = style, JS = behavior. Each file has a clear role</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>6. Every Line Has a Reason</h4>
+                        <p>From .trim() to .toLowerCase() to error handling - nothing is arbitrary</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Exercise -->
+            <section class="content-section exercise-section">
+                <h2>🏋️ Practice Exercise</h2>
+                <div class="exercise-box">
+                    <h3>Add Email Validation</h3>
+                    <p>The current code checks if an email exists in the database, but doesn't validate if it's a proper email format. Your task:</p>
+                    <ol>
+                        <li>Write a <code>validateEmail(email)</code> function that returns true/false</li>
+                        <li>Use a regex pattern to check for valid email format</li>
+                        <li>Call this function before checking the database</li>
+                        <li>Show an appropriate error message if invalid</li>
+                    </ol>
+                    <p><strong>Bonus:</strong> Add phone number format validation too!</p>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='../index.html'">
+                    ← Back to Overview
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+            if (!progress.completedSessions.includes(7)) {
+                progress.completedSessions.push(7);
+            }
+            localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+
+            alert('🎉 Session 7 completed! You\'ve unlocked Session 8.');
+            window.location.href = 'session-8.html';
+        }
+    </script>
+</body>
+</html>

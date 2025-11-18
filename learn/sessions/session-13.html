@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 13: Debugging &amp; Problem Solving | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 13 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 4: Integration &amp; Polish</span>
+            <h1>Debugging &amp; Problem Solving</h1>
+            <p class="session-subtitle">Think like an engineer when things go wrong</p>
+        </header>
+
+        <div class="session-content">
+            <section class="content-section">
+                <h2>📚 Session In Development</h2>
+                <div class="insight-box">
+                    <p><strong>Coming Soon:</strong> This session is currently being developed.</p>
+                    <p>See <code>learn/CURRICULUM.md</code> for the complete curriculum outline and planned content for this session.</p>
+                    <p>You can still mark this session as complete to unlock the next one!</p>
+                </div>
+            </section>
+
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='session-12.html'">
+                    ← Previous Session
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Mark Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+            if (!progress.completedSessions.includes(13)) {
+                progress.completedSessions.push(13);
+            }
+            localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+            alert('🎉 Session 13 complete! Session 1 unlocked.');
+            window.location.href='session-1.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 4: Web Application Basics | Dev Insights</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="session-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="back-link">← Back to Lessons</a>
+            </div>
+            <div class="session-progress">
+                <span class="session-label">Session 4 of 13</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="session-container">
+        <header class="session-header">
+            <span class="phase-badge">Phase 2: Technical Foundation</span>
+            <h1>Web Application Basics</h1>
+            <p class="session-subtitle">Understanding the HTML/CSS/JavaScript trinity</p>
+        </header>
+
+        <div class="session-content">
+            <section class="content-section">
+                <h2>🎯 Learning Objectives</h2>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <span class="objective-icon">📄</span>
+                        <p>Understand how HTML provides structure</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">🎨</span>
+                        <p>Learn how CSS adds styling and layout</p>
+                    </div>
+                    <div class="objective-card">
+                        <span class="objective-icon">⚡</span>
+                        <p>See how JavaScript adds interactivity</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>🌐 The Web's Foundation</h2>
+                <div class="insight-box">
+                    <p><strong>Coming Soon:</strong> This session will break down how HTML, CSS, and JavaScript work together in the scavenger hunt app.</p>
+                    <p>Topics include:</p>
+                    <ul class="insight-list">
+                        <li>HTML structure and semantic elements</li>
+                        <li>CSS layouts (Flexbox, Grid)</li>
+                        <li>DOM manipulation with JavaScript</li>
+                        <li>Event handling</li>
+                        <li>How these files reference each other</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="session-navigation">
+                <button class="nav-button secondary" onclick="window.location.href='session-3.html'">
+                    ← Previous Session
+                </button>
+                <button class="nav-button primary" onclick="completeSession()">
+                    Mark Complete & Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function completeSession() {
+            const progress = JSON.parse(localStorage.getItem('dev-insights-progress') || '{"completedSessions":[]}');
+            if (!progress.completedSessions.includes(4)) {
+                progress.completedSessions.push(4);
+            }
+            localStorage.setItem('dev-insights-progress', JSON.stringify(progress));
+            alert('🎉 Session 4 complete! Session 5 unlocked.');
+            window.location.href = 'session-5.html';
+        }
+    </script>
+</body>
+</html>
