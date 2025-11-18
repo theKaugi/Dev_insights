@@ -1,0 +1,756 @@
+/* Dashboard Specific Styles */
+
+.dashboard-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Navigation */
+.dashboard-nav {
+    background: linear-gradient(135deg, var(--roche-dark-blue), var(--roche-blue));
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-title {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin: 0;
+    font-weight: 700;
+}
+
+.nav-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.team-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.team-name {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.team-code {
+    font-size: 0.75rem;
+    color: var(--accent-green);
+    font-family: monospace;
+}
+
+.logout-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--text-light);
+}
+
+/* Status Bar */
+.status-bar {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    border-bottom: 2px solid rgba(0, 102, 204, 0.2);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border-left: 3px solid var(--roche-blue);
+}
+
+.status-icon {
+    font-size: 2rem;
+}
+
+.status-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-label {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-value {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+/* Alert Area */
+.alert-area {
+    margin: 20px 30px;
+}
+
+.alert-message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.alert-message.info {
+    background: rgba(0, 102, 204, 0.2);
+    border-left: 4px solid var(--roche-blue);
+}
+
+.alert-message.warning {
+    background: rgba(255, 193, 7, 0.2);
+    border-left: 4px solid var(--warning-yellow);
+}
+
+.alert-message.success {
+    background: rgba(40, 167, 69, 0.2);
+    border-left: 4px solid var(--success-green);
+}
+
+/* Main Content */
+.dashboard-content {
+    flex: 1;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Modules Dashboard Section */
+.modules-dashboard-section {
+    width: 100%;
+}
+
+.section-description {
+    color: var(--text-gray);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.modules-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.module-dashboard-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.module-dashboard-card:hover:not(.locked) {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+    border-color: var(--roche-blue);
+}
+
+.module-dashboard-card.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.module-dashboard-card.completed {
+    border-color: var(--success-green);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.module-dashboard-card.roche-module {
+    border-color: var(--roche-red);
+    background: linear-gradient(135deg, rgba(228, 0, 43, 0.1), rgba(0, 102, 204, 0.1));
+}
+
+.module-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.module-number-badge {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--roche-blue);
+}
+
+.module-status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.module-status-badge.locked {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-gray);
+}
+
+.module-status-badge.active {
+    background: rgba(0, 217, 163, 0.2);
+    color: var(--accent-green);
+}
+
+.module-status-badge.completed {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--success-green);
+}
+
+.module-card-title {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.module-card-description {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.module-card-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.progress-bar-container {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 15px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--roche-blue), var(--accent-green));
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.module-points-earned {
+    font-size: 0.9rem;
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+/* Instructions Panel */
+.instructions-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 25px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.instructions-panel h3 {
+    color: var(--roche-blue);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.instruction-content h4 {
+    color: var(--text-light);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.instruction-content ol,
+.instruction-content ul {
+    margin-left: 20px;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.instruction-content li {
+    margin-bottom: 8px;
+}
+
+.instruction-content strong {
+    color: var(--text-light);
+}
+
+.roche-reminder {
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, rgba(228, 0, 43, 0.2), rgba(0, 102, 204, 0.2));
+    border-radius: 8px;
+    border-left: 4px solid var(--roche-red);
+}
+
+.roche-reminder h4 {
+    color: var(--roche-red);
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.roche-reminder p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Module Modal */
+.module-modal-content {
+    max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+}
+
+.module-header-left h2 {
+    color: var(--roche-blue);
+    margin-bottom: 8px;
+}
+
+.module-header-left p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+.module-header-right {
+    display: flex;
+    gap: 30px;
+}
+
+.module-progress,
+.module-points {
+    text-align: center;
+}
+
+.module-progress span,
+.module-points span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+.module-progress small,
+.module-points small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    margin-top: 5px;
+}
+
+/* Clues Container */
+.clues-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.clue-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clue-card:hover:not(.locked):not(.completed) {
+    border-color: var(--roche-blue);
+    background: rgba(0, 102, 204, 0.1);
+    transform: translateX(5px);
+}
+
+.clue-card.completed {
+    border-color: var(--success-green);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.clue-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.clue-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.clue-card-title {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.clue-card-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.clue-difficulty-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.clue-difficulty-badge.easy {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--success-green);
+}
+
+.clue-difficulty-badge.medium {
+    background: rgba(255, 193, 7, 0.2);
+    color: var(--warning-yellow);
+}
+
+.clue-difficulty-badge.hard {
+    background: rgba(220, 53, 69, 0.2);
+    color: var(--danger-red);
+}
+
+.clue-points-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(0, 217, 163, 0.2);
+    color: var(--accent-green);
+}
+
+.clue-card-description {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+.clue-card-status {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+}
+
+.clue-card-status.completed {
+    color: var(--success-green);
+}
+
+.clue-card-status.locked {
+    color: var(--text-gray);
+}
+
+/* Clue Modal */
+.clue-modal-content {
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.clue-header {
+    margin-bottom: 25px;
+}
+
+.clue-header h3 {
+    color: var(--roche-blue);
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+.clue-meta {
+    display: flex;
+    gap: 12px;
+}
+
+.clue-difficulty,
+.clue-points,
+.clue-type {
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.clue-text {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid var(--roche-blue);
+    margin-bottom: 25px;
+    line-height: 1.8;
+    color: var(--text-light);
+    white-space: pre-wrap;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.clue-hint-section {
+    margin-bottom: 25px;
+}
+
+.hint-btn {
+    background: rgba(255, 193, 7, 0.2);
+    color: var(--warning-yellow);
+    border: 2px solid var(--warning-yellow);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hint-btn:hover {
+    background: rgba(255, 193, 7, 0.3);
+    transform: scale(1.05);
+}
+
+.hint-text {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid var(--warning-yellow);
+    border-radius: 8px;
+    color: var(--text-light);
+}
+
+.clue-answer-section {
+    margin-bottom: 25px;
+}
+
+.answer-input-group {
+    margin-bottom: 15px;
+}
+
+.answer-input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.answer-input-group input,
+.answer-input-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.answer-input-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.answer-input-group input:focus,
+.answer-input-group textarea:focus {
+    outline: none;
+    border-color: var(--roche-blue);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.photo-upload-area {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.photo-upload-area:hover {
+    border-color: var(--roche-blue);
+    background: rgba(0, 102, 204, 0.1);
+}
+
+.photo-upload-area input[type="file"] {
+    display: none;
+}
+
+.photo-preview {
+    margin-top: 15px;
+    max-width: 100%;
+    border-radius: 8px;
+    border: 2px solid var(--roche-blue);
+}
+
+.clue-status {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.clue-status.success {
+    background: rgba(40, 167, 69, 0.2);
+    border-left: 4px solid var(--success-green);
+    color: var(--success-green);
+}
+
+.clue-status.error {
+    background: rgba(220, 53, 69, 0.2);
+    border-left: 4px solid var(--danger-red);
+    color: var(--danger-red);
+}
+
+.clue-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+/* Dashboard Footer */
+.dashboard-footer {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 30px;
+    text-align: center;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+}
+
+.dashboard-footer p {
+    margin: 5px 0;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.dashboard-footer a {
+    color: var(--accent-green);
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.dashboard-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .instructions-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .nav-right {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .team-info {
+        align-items: center;
+    }
+    
+    .logout-btn {
+        width: 100%;
+    }
+    
+    .status-bar {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    .dashboard-content {
+        padding: 15px;
+    }
+    
+    .modules-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .module-header-right {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .clue-actions {
+        flex-direction: column;
+    }
+    
+    .clue-actions button {
+        width: 100%;
+    }
+}

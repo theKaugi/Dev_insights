@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Leaderboard - Operation Urban Nexus</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .leaderboard-container {
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+        }
+
+        .leaderboard-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-bottom: 2px solid var(--roche-blue);
+        }
+
+        .leaderboard-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, var(--roche-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        .refresh-info {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .refresh-info .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .leaderboard-table {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 102, 204, 0.3);
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px 150px 150px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--roche-dark-blue), var(--roche-blue));
+            font-weight: 600;
+            border-bottom: 2px solid var(--roche-blue);
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px 150px 150px;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            align-items: center;
+        }
+
+        .table-row:hover {
+            background: rgba(0, 102, 204, 0.1);
+        }
+
+        .table-row.top-1 {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05));
+            border-left: 4px solid gold;
+        }
+
+        .table-row.top-2 {
+            background: linear-gradient(90deg, rgba(192, 192, 192, 0.2), rgba(192, 192, 192, 0.05));
+            border-left: 4px solid silver;
+        }
+
+        .table-row.top-3 {
+            background: linear-gradient(90deg, rgba(205, 127, 50, 0.2), rgba(205, 127, 50, 0.05));
+            border-left: 4px solid #cd7f32;
+        }
+
+        .rank-cell {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .rank-cell.gold { color: gold; }
+        .rank-cell.silver { color: silver; }
+        .rank-cell.bronze { color: #cd7f32; }
+
+        .rank-medal {
+            font-size: 2rem;
+        }
+
+        .team-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .team-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .team-code {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            font-family: monospace;
+        }
+
+        .points-cell {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .modules-cell {
+            text-align: center;
+        }
+
+        .module-progress {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--roche-blue), var(--accent-green));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .status-cell {
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: rgba(0, 217, 163, 0.2);
+            color: var(--accent-green);
+        }
+
+        .status-badge.completed {
+            background: rgba(40, 167, 69, 0.2);
+            color: var(--success-green);
+        }
+
+        .status-badge.registered {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-gray);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        .back-link a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 2rem;
+            color: var(--roche-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .table-header,
+            .table-row {
+                grid-template-columns: 60px 1fr 80px;
+                padding: 15px;
+            }
+
+            .modules-cell,
+            .status-cell {
+                display: none;
+            }
+
+            .leaderboard-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .rank-cell {
+                font-size: 1.2rem;
+            }
+
+            .points-cell {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="leaderboard-container">
+        <div class="container">
+            <!-- Header -->
+            <div class="leaderboard-header">
+                <h1>🏆 LIVE LEADERBOARD</h1>
+                <p>Operation Urban Nexus - Nairobi Health Protocol</p>
+            </div>
+
+            <!-- Refresh Info -->
+            <div class="refresh-info">
+                <span class="live-indicator"></span>
+                <span id="refreshText">Updates automatically every 30 seconds</span>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalTeams">0</span>
+                    <span class="stat-label">Total Teams</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="activeTeams">0</span>
+                    <span class="stat-label">Active Teams</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="avgPoints">0</span>
+                    <span class="stat-label">Average Points</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="topScore">0</span>
+                    <span class="stat-label">Top Score</span>
+                </div>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="leaderboard-table">
+                <div class="table-header">
+                    <div>Rank</div>
+                    <div>Team</div>
+                    <div>Points</div>
+                    <div class="modules-cell">Modules</div>
+                    <div class="status-cell">Status</div>
+                </div>
+                
+                <div id="leaderboardBody">
+                    <div class="loading-spinner">
+                        ⏳ Loading teams...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="back-link">
+                <a href="index.html">← Back to Home</a>
+                <span style="margin: 0 20px; color: var(--text-gray);">|</span>
+                <a href="dashboard.html">Go to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="leaderboard.js"></script>
+</body>
+</html>

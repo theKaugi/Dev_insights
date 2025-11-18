@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Operation Health Nexus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Login Screen (shows initially) -->
+        <div id="adminLogin" class="admin-login-screen">
+            <div class="login-box">
+                <h1>🔐 Admin Access</h1>
+                <p>Operation Health Nexus - Control Panel</p>
+                <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="adminPassword">Admin Password</label>
+                        <input type="password" 
+                               id="adminPassword" 
+                               placeholder="Enter admin password" 
+                               required
+                               autocomplete="current-password">
+                    </div>
+                    <div id="loginError" class="form-message" style="display: none;"></div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        <span id="loginText">Login</span>
+                        <span id="loginLoader" style="display: none;">⏳ Verifying...</span>
+                    </button>
+                </form>
+                <p style="margin-top: 20px; font-size: 0.85rem; color: var(--text-gray);">
+                    <a href="index.html" style="color: var(--accent-green);">← Back to Home</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard (hidden initially) -->
+        <div id="adminDashboard" style="display: none;">
+            <!-- Top Navigation -->
+            <nav class="admin-nav">
+                <div class="nav-left">
+                    <h2>🎮 ADMIN CONTROL PANEL</h2>
+                    <span class="nav-subtitle">Operation Health Nexus</span>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-secondary" onclick="handleAdminLogout()">Logout</button>
+                </div>
+            </nav>
+
+            <!-- Game Status Control Panel -->
+            <section class="control-panel">
+                <div class="panel-header">
+                    <h3>🎯 Game Status Control</h3>
+                    <div class="status-indicator" id="gameStatusIndicator">
+                        <span class="status-dot active"></span>
+                        <span class="status-text">Active</span>
+                    </div>
+                </div>
+                
+                <div class="control-grid">
+                    <div class="control-card">
+                        <h4>Current Status</h4>
+                        <div class="control-content">
+                            <div class="status-display" id="currentGameStatus">
+                                <div class="status-icon">✅</div>
+                                <div>
+                                    <strong>Game Active</strong>
+                                    <p>Teams can submit answers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <h4>Quick Controls</h4>
+                        <div class="control-content">
+                            <button class="control-btn pause" onclick="pauseGame()" id="pauseBtn">
+                                🛑 Pause Game
+                            </button>
+                            <button class="control-btn resume" onclick="resumeGame()" id="resumeBtn" style="display: none;">
+                                ▶️ Resume Game
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <h4>Schedule Pause</h4>
+                        <div class="control-content">
+                            <input type="text" id="pauseMessage" placeholder="Reason for pause (e.g., Keynote Session)">
+                            <input type="time" id="resumeTime" placeholder="Resume time">
+                            <button class="control-btn schedule" onclick="schedulePause()">
+                                ⏰ Schedule Pause
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-card full-width">
+                        <h4>📅 Game Schedule</h4>
+                        <div class="control-content">
+                            <div id="scheduleContainer">
+                                <p style="color: var(--text-gray); font-size: 0.9rem;">
+                                    Set up automatic pause/resume windows (e.g., during keynote presentations)
+                                </p>
+                                <button class="btn-secondary" onclick="showScheduleEditor()">
+                                    Edit Schedule
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Overview -->
+            <section class="stats-section">
+                <h3>📊 Overview Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="totalTeams">0</span>
+                            <span class="stat-label">Total Teams</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="pendingReviews">0</span>
+                            <span class="stat-label">Pending Reviews</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="completedModules">0</span>
+                            <span class="stat-label">Modules Completed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="avgPoints">0</span>
+                            <span class="stat-label">Avg Points/Team</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('review')" id="reviewTab">
+                    📋 Review Queue <span class="badge" id="reviewBadge">0</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('teams')" id="teamsTab">
+                    👥 Teams Management
+                </button>
+                <button class="tab-btn" onclick="switchTab('analytics')" id="analyticsTab">
+                    📊 Analytics
+                </button>
+            </div>
+
+            <!-- Review Queue Tab -->
+            <div id="reviewContent" class="tab-content active">
+                <div class="content-header">
+                    <h3>📋 Submission Review Queue</h3>
+                    <div class="filter-controls">
+                        <select id="reviewFilter" onchange="filterReviews()">
+                            <option value="all">All Submissions</option>
+                            <option value="pending">Pending Only</option>
+                            <option value="partial">Partial Credit</option>
+                            <option value="approved">Approved</option>
+                        </select>
+                        <button class="btn-secondary" onclick="refreshReviews()">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div id="reviewList" class="review-list">
+                    <p style="text-align: center; color: var(--text-gray); padding: 40px;">
+                        Loading submissions...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Teams Management Tab -->
+            <div id="teamsContent" class="tab-content">
+                <div class="content-header">
+                    <h3>👥 Teams Management</h3>
+                    <div class="filter-controls">
+                        <input type="text" id="teamSearch" placeholder="Search teams..." onkeyup="filterTeams()">
+                        <button class="btn-secondary" onclick="refreshTeams()">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div id="teamsList" class="teams-list">
+                    <p style="text-align: center; color: var(--text-gray); padding: 40px;">
+                        Loading teams...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analyticsContent" class="tab-content">
+                <div class="content-header">
+                    <h3>📊 Game Analytics</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-primary" onclick="exportTeamsReport()">
+                            📥 Export Teams Report (CSV)
+                        </button>
+                        <button class="btn-primary" onclick="exportSubmissionsReport()">
+                            📥 Export Submissions (CSV)
+                        </button>
+                        <button class="btn-secondary" onclick="exportFullReport()">
+                            📊 Export Full Report (JSON)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Module Completion Rates</h4>
+                        <div id="moduleCompletionChart">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h4>Top Performing Teams</h4>
+                        <div id="leaderboardChart">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h4>Clue Difficulty Analysis</h4>
+                        <div id="difficultyChart">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h4>Submission Timeline</h4>
+                        <div id="timelineChart">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content admin-modal-content">
+            <span class="close" onclick="closeReviewModal()">&times;</span>
+            
+            <div class="review-modal-header">
+                <h2 id="reviewModalTitle">Review Submission</h2>
+                <span class="review-tier-badge" id="reviewTierBadge">Tier 2</span>
+            </div>
+
+            <div class="review-details">
+                <div class="detail-row">
+                    <strong>Team:</strong> <span id="reviewTeamName">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Module:</strong> <span id="reviewModuleName">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Clue:</strong> <span id="reviewClueTitle">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Clue Type:</strong> <span id="reviewClueType">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Max Points:</strong> <span id="reviewMaxPoints">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Submitted:</strong> <span id="reviewSubmittedAt">--</span>
+                </div>
+            </div>
+
+            <div class="review-answers">
+                <h4>Team's Answer:</h4>
+                <div id="reviewAnswersDisplay">
+                    <!-- Answers will be displayed here -->
+                </div>
+            </div>
+
+            <div class="review-correct-answer">
+                <h4>Correct Answer Reference:</h4>
+                <div id="reviewCorrectAnswerDisplay">
+                    <!-- Correct answer will be displayed here -->
+                </div>
+            </div>
+
+            <div class="review-actions-section">
+                <h4>Review Actions:</h4>
+                
+                <div class="points-award">
+                    <label>Award Points:</label>
+                    <div class="points-buttons">
+                        <button class="points-btn" onclick="setReviewPoints(0)">0 pts</button>
+                        <button class="points-btn" onclick="setReviewPoints(25)">25%</button>
+                        <button class="points-btn" onclick="setReviewPoints(50)">50%</button>
+                        <button class="points-btn" onclick="setReviewPoints(75)">75%</button>
+                        <button class="points-btn" onclick="setReviewPoints(100)">100%</button>
+                        <input type="number" id="customPoints" placeholder="Custom" min="0">
+                    </div>
+                    <p class="points-preview" id="pointsPreview">Points to award: 0</p>
+                </div>
+
+                <div class="feedback-section">
+                    <label>Admin Feedback (Optional):</label>
+                    <textarea id="adminFeedback" placeholder="Add feedback for the team..."></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                    <button class="btn-primary" onclick="submitReview()">
+                        ✅ Submit Review
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Editor Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content admin-modal-content">
+            <span class="close" onclick="closeScheduleModal()">&times;</span>
+            
+            <h2>📅 Game Schedule Editor</h2>
+            <p style="color: var(--text-gray); margin-bottom: 20px;">
+                Set up automatic pause/resume windows (e.g., during keynote presentations)
+            </p>
+
+            <div id="scheduleEditor">
+                <!-- Schedule entries will be added here -->
+            </div>
+
+            <button class="btn-primary" onclick="addScheduleEntry()">
+                + Add Time Window
+            </button>
+
+            <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn-secondary" onclick="closeScheduleModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveSchedule()">
+                    💾 Save Schedule
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="modules-data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

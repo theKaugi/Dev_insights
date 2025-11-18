@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Dashboard - Operation Urban Nexus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navigation Bar -->
+        <nav class="dashboard-nav">
+            <div class="nav-left">
+                <h2 class="nav-title">OPERATION URBAN NEXUS</h2>
+                <span class="nav-subtitle">Nairobi Health Protocol</span>
+            </div>
+            <div class="nav-right">
+                <div class="team-info">
+                    <span class="team-name" id="teamName">Loading...</span>
+                    <span class="team-code" id="teamCode">TEAM-XXX</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Mission Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-icon">🎯</div>
+                <div class="status-content">
+                    <span class="status-label">Total Points</span>
+                    <span class="status-value" id="totalPoints">0</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-icon">📊</div>
+                <div class="status-content">
+                    <span class="status-label">Modules Completed</span>
+                    <span class="status-value" id="completedCount">0/6</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-icon">🏆</div>
+                <div class="status-content">
+                    <span class="status-label">Current Rank</span>
+                    <span class="status-value" id="currentRank">#--</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-icon">⚡</div>
+                <div class="status-content">
+                    <span class="status-label">Status</span>
+                    <span class="status-value" id="teamStatus">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert/Notification Area -->
+        <div id="alertArea" class="alert-area" style="display: none;">
+            <!-- Alerts will be dynamically inserted here -->
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-content">
+            
+            <!-- Modules Grid -->
+            <section class="modules-dashboard-section">
+                <h2 class="section-title">MISSION MODULES</h2>
+                <p class="section-description">Select a module to view questions. Complete 2 out of 3 questions to unlock the next module.</p>
+                
+                <div class="modules-dashboard-grid" id="modulesGrid">
+                    <!-- Modules will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Instructions Panel -->
+            <aside class="instructions-panel">
+                <h3>📋 Mission Instructions</h3>
+                <div class="instruction-content">
+                    <h4>How to Complete Modules:</h4>
+                    <ol>
+                        <li><strong>Select a Module:</strong> Click on any unlocked module</li>
+                        <li><strong>View Questions:</strong> All 3 questions are visible at once</li>
+                        <li><strong>Solve Questions:</strong> Visit booths for code words, analyze posters</li>
+                        <li><strong>Submit Answers:</strong> Instant validation - know immediately if correct!</li>
+                        <li><strong>Complete Module:</strong> Answer 2 out of 3 questions correctly</li>
+                        <li><strong>Unlock Next:</strong> Next module unlocks automatically</li>
+                    </ol>
+
+                    <h4>🎯 Question Types:</h4>
+                    <ul>
+                        <li><strong>Dual-Key:</strong> Visit 2 booths → Get 2 code words → Answer question</li>
+                        <li><strong>Poster Hunt:</strong> Find specific poster → Extract data → Answer</li>
+                        <li><strong>Hybrid:</strong> 1 booth code word + 1 poster answer</li>
+                    </ul>
+
+                    <h4>⚠️ Important Rules:</h4>
+                    <ul>
+                        <li>3 attempts per question maximum</li>
+                        <li>2-minute cooldown after wrong answers</li>
+                        <li>Module unlocks when 2/3 questions correct</li>
+                        
+                    </ul>
+
+                </div>
+
+                
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Operation Urban Nexus | Nairobi City County Department of Health</p>
+            <p><a href="#" onclick="showLeaderboard()">View Leaderboard</a> | <a href="#" onclick="showHelp()">Help & Support</a></p>
+        </footer>
+    </div>
+
+    <!-- Module Detail Modal -->
+    <div id="moduleModal" class="modal">
+        <div class="modal-content module-modal-content">
+            <span class="close" onclick="closeModuleModal()">&times;</span>
+            
+            <div class="module-header">
+                <div class="module-header-left">
+                    <h2 id="modalModuleName">Module Name</h2>
+                    <p id="modalModuleDescription">Module description</p>
+                </div>
+                <div class="module-header-right">
+                    <div class="module-progress">
+                        <span id="modalModuleProgress">0/3</span>
+                        <small>Questions Correct</small>
+                    </div>
+                    <div class="module-points">
+                        <span id="modalModulePoints">0</span>
+                        <small>Points Earned</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions List -->
+            <div class="clues-container" id="cluesContainer">
+                <!-- Questions will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Detail Modal -->
+    <div id="clueModal" class="modal">
+        <div class="modal-content clue-modal-content">
+            <span class="close" onclick="closeClueModal()">&times;</span>
+            
+            <div class="clue-header">
+                <h3 id="clueTitle">Question Title</h3>
+                <div class="clue-meta">
+                    <span class="clue-difficulty" id="clueDifficulty">Medium</span>
+                    <span class="clue-points" id="cluePoints">150 pts</span>
+                    <span class="clue-type" id="clueType">Type</span>
+                </div>
+            </div>
+
+            <div class="clue-content">
+                <div class="clue-text" id="clueText">
+                    <!-- Question clue will be loaded here -->
+                </div>
+
+                <div class="clue-hint-section" id="clueHintSection" style="display: none;">
+                    <button class="hint-btn" onclick="requestHint()">
+                        💡 Get Hint (-50 points)
+                    </button>
+                    <div class="hint-text" id="hintText" style="display: none;"></div>
+                </div>
+
+                <div class="clue-answer-section">
+                    <div id="answerFormContainer">
+                        <!-- Answer form will be dynamically generated based on question type -->
+                    </div>
+                </div>
+
+                <div class="clue-status" id="clueStatus" style="display: none;">
+                    <!-- Status messages will appear here -->
+                </div>
+
+                <div class="clue-actions">
+                    <button class="btn-secondary" onclick="closeClueModal()">Back to Module</button>
+                    <button class="btn-primary" onclick="submitAnswer()" id="submitAnswerBtn">
+                        Submit Answer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="modules-data.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Login - Operation Urban Nexus</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 2px solid var(--roche-blue);
+            box-shadow: 0 10px 50px rgba(0, 102, 204, 0.3);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: var(--roche-blue);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🔐 Team Login</h1>
+                <p>Enter your credentials to access Operation Urban Nexus</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Team Leader Email *</label>
+                    <input type="email" 
+                           id="loginEmail" 
+                           name="loginEmail" 
+                           required 
+                           placeholder="email@example.com"
+                           autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPin">Access PIN *</label>
+                    <input type="text" 
+                           id="loginPin" 
+                           name="loginPin" 
+                           required 
+                           placeholder="6-digit PIN"
+                           maxlength="6"
+                           pattern="[0-9]{6}"
+                           autocomplete="off">
+                    <small>Enter the 6-digit PIN you received during registration</small>
+                </div>
+
+                <div id="loginMessage" class="form-message"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="loginBtn" style="width: 100%;">
+                        <span id="loginText">Login</span>
+                        <span id="loginLoader" style="display: none;">⏳ Logging in...</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="back-link">
+                <p>Don't have an account? <a href="index.html">Register Here</a></p>
+                <p style="margin-top: 10px;"><a href="index.html">← Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
