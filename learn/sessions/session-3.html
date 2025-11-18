@@ -49,29 +49,340 @@
             <section class="content-section">
                 <h2>🏗️ High-Level Architecture</h2>
                 <div class="insight-box">
-                    <p><strong>Coming Soon:</strong> This session will cover system architecture, component diagrams, and data flow patterns used in the scavenger hunt application.</p>
-                    <p>Topics include:</p>
-                    <ul class="insight-list">
-                        <li>Client-Server Architecture</li>
-                        <li>Firebase as Backend-as-a-Service</li>
-                        <li>Component breakdown and relationships</li>
-                        <li>Data flow diagrams</li>
-                        <li>Security architecture</li>
-                    </ul>
+                    <p><strong>Architecture Question:</strong> Before writing a single line of code, you must answer: How will all the pieces of this system work together?</p>
+                    <p>Let's look at the scavenger hunt app's architecture:</p>
+                </div>
+
+                <div class="diagram-box">
+                    <pre style="font-family: monospace; text-align: left; line-height: 1.8;">
+┌─────────────────────────────────────────────────────────┐
+│                    CLIENT LAYER (Browser)               │
+├─────────────────────────────────────────────────────────┤
+│  HTML Pages:                                            │
+│  • index.html (Registration)                            │
+│  • login.html (Authentication)                          │
+│  • dashboard.html (User Interface)                      │
+│  • leaderboard.html (Rankings)                          │
+│  • admin.html (Management)                              │
+├─────────────────────────────────────────────────────────┤
+│  JavaScript Logic:                                      │
+│  • registration.js → handles sign-ups                   │
+│  • login.js → validates credentials                     │
+│  • dashboard.js → manages game state                    │
+│  • leaderboard.js → displays rankings                   │
+│  • modules-data.js → content definitions                │
+├─────────────────────────────────────────────────────────┤
+│  CSS Styling:                                           │
+│  • styles.css, dashboard.css, admin.css                 │
+└─────────────────────────────────────────────────────────┘
+                            ↕ HTTPS
+┌─────────────────────────────────────────────────────────┐
+│         FIREBASE (Backend-as-a-Service)                 │
+├─────────────────────────────────────────────────────────┤
+│  Realtime Database:                                     │
+│  /teams                                                 │
+│    ├─ teamId1                                           │
+│    │   ├─ teamName, teamCode, accessPin                 │
+│    │   ├─ totalPoints, status                           │
+│    │   └─ progress/                                      │
+│    │       ├─ module1/                                   │
+│    │       │   ├─ unlocked, completed                    │
+│    │       │   ├─ q1: {answered, correct, points}        │
+│    │       │   ├─ q2: {...}                              │
+│    │       │   └─ q3: {...}                              │
+│    │       └─ module2/ ...                               │
+│    └─ teamId2...                                        │
+│                                                          │
+│  /gameSettings                                          │
+│    ├─ isPaused                                          │
+│    └─ pauseMessage                                      │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--text-primary);">Architecture Pattern: Client-Side with BaaS</h3>
+
+                <div class="requirements-grid">
+                    <div class="requirement-card">
+                        <h3>🖥️ Client-Side Architecture</h3>
+                        <ul>
+                            <li><strong>All logic runs in the browser</strong></li>
+                            <li>HTML/CSS/JavaScript files served as static assets</li>
+                            <li>No traditional backend server needed</li>
+                            <li>Firebase handles all server responsibilities</li>
+                            <li>Users interact directly with Firebase</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h3>☁️ Backend-as-a-Service (BaaS)</h3>
+                        <ul>
+                            <li>Firebase provides database</li>
+                            <li>Real-time data synchronization</li>
+                            <li>Built-in security rules</li>
+                            <li>No server maintenance required</li>
+                            <li>Scales automatically</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>🗂️ Component Breakdown</h2>
+                <p>Let's see how each page and file has a specific responsibility:</p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Responsibility</th>
+                            <th>Depends On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>index.html</code></td>
+                            <td>Landing page with registration form</td>
+                            <td>registration.js, firebase-config.js, styles.css</td>
+                        </tr>
+                        <tr>
+                            <td><code>registration.js</code></td>
+                            <td>Handle sign-ups, validate data, save to Firebase</td>
+                            <td>window.db (Firebase)</td>
+                        </tr>
+                        <tr>
+                            <td><code>login.html</code></td>
+                            <td>Authentication page</td>
+                            <td>login.js, firebase-config.js</td>
+                        </tr>
+                        <tr>
+                            <td><code>login.js</code></td>
+                            <td>Verify credentials, create sessions</td>
+                            <td>window.db, localStorage</td>
+                        </tr>
+                        <tr>
+                            <td><code>dashboard.html</code></td>
+                            <td>Main game interface</td>
+                            <td>dashboard.js, modules-data.js, dashboard.css</td>
+                        </tr>
+                        <tr>
+                            <td><code>dashboard.js</code></td>
+                            <td>Game logic, progress tracking, UI updates</td>
+                            <td>window.db, modules-data.js, localStorage</td>
+                        </tr>
+                        <tr>
+                            <td><code>modules-data.js</code></td>
+                            <td>Contains all module content and questions</td>
+                            <td>None (pure data)</td>
+                        </tr>
+                        <tr>
+                            <td><code>leaderboard.html</code></td>
+                            <td>Display team rankings</td>
+                            <td>leaderboard.js</td>
+                        </tr>
+                        <tr>
+                            <td><code>leaderboard.js</code></td>
+                            <td>Fetch teams, sort by points, render table</td>
+                            <td>window.db</td>
+                        </tr>
+                        <tr>
+                            <td><code>firebase-config.js</code></td>
+                            <td>Initialize Firebase connection</td>
+                            <td>Firebase SDK (CDN)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="content-section">
+                <h2>🌊 Data Flow: Registration Example</h2>
+                <p>Let's trace how data flows when a new team registers:</p>
+
+                <div class="constraint-item">
+                    <h4>Step-by-Step Data Flow</h4>
+                    <ol style="line-height: 2;">
+                        <li><strong>User Action:</strong> Fills out registration form on <code>index.html</code></li>
+                        <li><strong>Event Trigger:</strong> Clicks "Register" button → fires <code>handleRegistration()</code></li>
+                        <li><strong>Validation:</strong> <code>registration.js</code> validates all inputs client-side</li>
+                        <li><strong>Uniqueness Check:</strong> Queries Firebase to check if email already exists</li>
+                        <li><strong>Data Creation:</strong> Generates team code, PIN, initializes progress structure</li>
+                        <li><strong>Firebase Write:</strong> Saves team data to Firebase Realtime Database</li>
+                        <li><strong>Response:</strong> Firebase confirms write was successful</li>
+                        <li><strong>UI Update:</strong> Shows success message with credentials</li>
+                        <li><strong>Redirect:</strong> After 8 seconds, redirects to <code>login.html</code></li>
+                    </ol>
+
+                    <div class="code-block">
+<span class="code-annotation">// Simplified data flow visualization</span>
+
+USER INPUT (index.html)
+    ↓
+VALIDATION (registration.js)
+    ↓
+FIREBASE QUERY (check email)
+    ↓
+DATA TRANSFORMATION (generate codes, structure progress)
+    ↓
+FIREBASE WRITE (save to /teams/newTeamId)
+    ↓
+SUCCESS FEEDBACK (show credentials)
+    ↓
+NAVIGATION (redirect to login)
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>🔄 Real-Time Data Synchronization</h2>
+                <div class="insight-box">
+                    <p><strong>Key Feature:</strong> Firebase Realtime Database keeps all clients in sync automatically!</p>
+                </div>
+
+                <p>Example: When a team completes a module:</p>
+
+                <div class="code-block">
+// Team A completes Module 1 on their dashboard
+dashboard.js → updates Firebase: /teams/teamA/progress/module1/completed = true
+
+// Firebase broadcasts this change to ALL connected clients
+Firebase → notifies all active listeners
+
+// Team A's dashboard updates immediately
+dashboard.js listener → currentTeam updated → UI re-renders
+
+// Leaderboard page updates automatically (if open)
+leaderboard.js listener → re-fetches data → sorts by new points → re-renders table
+
+// Admin panel updates (if monitoring)
+admin.js listener → sees Team A progress change → updates display
+                </div>
+
+                <p>This is the power of <strong>real-time synchronization</strong> - no manual refreshing needed!</p>
+            </section>
+
+            <section class="content-section">
+                <h2>🎯 Technology Stack Decisions</h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Why Chosen</th>
+                            <th>Alternative</th>
+                            <th>Trade-off</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Vanilla JavaScript</strong></td>
+                            <td>No framework learning curve, full control</td>
+                            <td>React, Vue, Angular</td>
+                            <td>More manual DOM manipulation vs easier state management</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Firebase Realtime DB</strong></td>
+                            <td>Free tier, real-time sync, no backend code</td>
+                            <td>Custom Node.js + MongoDB</td>
+                            <td>Vendor lock-in vs complete control</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LocalStorage Sessions</strong></td>
+                            <td>Simple, no cookies, persists across tabs</td>
+                            <td>JWT tokens, server sessions</td>
+                            <td>Less secure vs more secure but complex</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Static Hosting</strong></td>
+                            <td>Free on Netlify, fast CDN delivery</td>
+                            <td>Traditional server (AWS, Heroku)</td>
+                            <td>No server-side logic vs full backend capabilities</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PIN-based Auth</strong></td>
+                            <td>Simple for event, no email verification</td>
+                            <td>Email/password with verification</td>
+                            <td>Less secure vs friction in sign-up flow</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="insight-box" style="margin-top: 2rem;">
+                    <p><strong>Engineering Principle:</strong> Every architectural decision is a trade-off. There's no "perfect" stack - only the right stack for your specific constraints (time, budget, skills, requirements).</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>🔒 Security Architecture</h2>
+
+                <div class="requirements-grid">
+                    <div class="requirement-card">
+                        <h3>🛡️ What We Secure</h3>
+                        <ul>
+                            <li>Firebase security rules restrict read/write</li>
+                            <li>Client-side input validation</li>
+                            <li>localStorage for session management</li>
+                            <li>HTML escaping to prevent XSS</li>
+                            <li>HTTPS for all data transmission</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h3>⚠️ Known Limitations</h3>
+                        <ul>
+                            <li>No password hashing (using PINs instead)</li>
+                            <li>LocalStorage can be inspected</li>
+                            <li>Client-side code is visible</li>
+                            <li>Firebase keys exposed (mitigated by rules)</li>
+                            <li>Suitable for events, not production apps</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="margin-top: 1.5rem;"><strong>Important:</strong> This architecture is perfect for a scavenger hunt event, but a production banking app would need much stronger security!</p>
+            </section>
+
+            <section class="content-section">
+                <h2>🎓 Key Takeaways</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <h4>1. Architecture Drives Everything</h4>
+                        <p>Choose your architecture before coding - it affects every decision that follows</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>2. Separation of Concerns</h4>
+                        <p>Each file has one clear responsibility - makes debugging and maintenance easier</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>3. Client-Side vs Server-Side</h4>
+                        <p>Client-side is simpler but less secure; server-side is more complex but more powerful</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>4. BaaS Simplifies Development</h4>
+                        <p>Firebase eliminates need for backend code, but creates vendor dependency</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>5. Real-Time is Powerful</h4>
+                        <p>Firebase's real-time sync enables collaborative features with minimal code</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <h4>6. Trade-offs Are Inevitable</h4>
+                        <p>Every choice sacrifices something - security vs simplicity, features vs speed</p>
+                    </div>
                 </div>
             </section>
 
             <section class="content-section exercise-section">
-                <h2>📝 Session Preview</h2>
+                <h2>🏋️ Practice Exercise</h2>
                 <div class="exercise-box">
-                    <h3>What You'll Learn</h3>
-                    <p>This session is currently being developed. It will provide a comprehensive look at how the scavenger hunt application is architected, including:</p>
+                    <h3>Design an Alternative Architecture</h3>
+                    <p>Imagine you need to rebuild this app with these new requirements:</p>
                     <ul>
-                        <li>Why we chose a client-side architecture</li>
-                        <li>How Firebase fits into the system</li>
-                        <li>The relationship between HTML pages</li>
-                        <li>Data persistence and synchronization strategies</li>
+                        <li>Support 10,000 concurrent users</li>
+                        <li>Store sensitive health data (HIPAA compliant)</li>
+                        <li>Generate PDFs of progress reports</li>
+                        <li>Send email notifications</li>
                     </ul>
+                    <p><strong>Task:</strong> Sketch a new architecture. What technologies would you choose? What would change from the current design? Why?</p>
                 </div>
             </section>
 
